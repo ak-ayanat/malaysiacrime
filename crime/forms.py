@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import ugettext as _
 
-from models import Crime
+from .models import Crime
 
 
 ICONS = ('G_DEFAULT_ICON', 'REMPIT_ICON', 'GUN_ICON', 'SKULL_ICON', 'PARANG_ICON', 'RAPE_ICON')

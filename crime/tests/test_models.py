@@ -49,8 +49,8 @@ class CrimeModelTestCase(TestCase):
         self.assertEqual(crime.get_absolute_url(), '/crime/title/terrible-crime/')
 
     def test_unicode(self):
-        crime = make_crime(headline=u"Rompakan di Kedai Mamak")
-        self.assertEqual(u"%s" % crime, u"Rompakan di Kedai Mamak")
+        crime = make_crime(headline="Rompakan di Kedai Mamak")
+        self.assertEqual("%s" % crime, "Rompakan di Kedai Mamak")
 
     def test_defaults_and_timestamps(self):
         crime = make_crime()

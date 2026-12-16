@@ -1,6 +1,6 @@
 from django import forms
 
-from models import Moniton
+from .models import Moniton
 
 
 class SubscribeForm(forms.ModelForm):

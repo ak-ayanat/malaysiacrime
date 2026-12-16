@@ -5,8 +5,8 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render_to_response
 from django.template import RequestContext
 
-from forms import CrimeCreateForm, CrimeUpdateForm
-from models import Crime
+from .forms import CrimeCreateForm, CrimeUpdateForm
+from .models import Crime
 
 
 def show(request, id, template_name='crime/show.html'):
