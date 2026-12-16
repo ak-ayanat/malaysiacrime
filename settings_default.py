@@ -94,4 +94,5 @@ INSTALLED_APPS = (
     'crime',
     'main',
     'monitor',
+    'feeds',
 )
