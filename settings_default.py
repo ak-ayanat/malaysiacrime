@@ -96,6 +96,7 @@ INSTALLED_APPS = (
     'crime',
     'main',
     'monitor',
+    'feeds',
 )
 
 GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')
