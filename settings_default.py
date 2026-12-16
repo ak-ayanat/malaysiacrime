@@ -1,5 +1,6 @@
 # Django settings for malaysiacrime project.
 import os.path
+import os
 PROJECT_DIR = os.path.dirname(__file__)
 
 DEBUG = False
@@ -61,7 +62,7 @@ TEMPLATE_LOADERS = (
 
 MIDDLEWARE_CLASSES = (
     'malaysiacrime.SetRemoteAddrFromForwardedFor',
-    # 'django.middleware.csrf.CsrfViewMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -72,6 +73,7 @@ TEMPLATE_CONTEXT_PROCESSORS = (
     "django.core.context_processors.debug",
     "django.core.context_processors.media",
     "django.core.context_processors.request",
+    'malaysiacrime.context_processors.google_maps_api_key',
 )
 
 ROOT_URLCONF = 'malaysiacrime.urls'
@@ -95,3 +97,5 @@ INSTALLED_APPS = (
     'main',
     'monitor',
 )
+
+GOOGLE_MAPS_API_KEY = os.environ.get('GOOGLE_MAPS_API_KEY', '')

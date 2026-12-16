@@ -52,7 +52,7 @@ class CrimeUpdateForm(forms.ModelForm):
 
     def clean_password(self):
         password = self.cleaned_data.get('password')
-        if password != self.instance.password:
+        if not self.instance.check_password(password):
             raise forms.ValidationError(_('The password is incorrect.'))
         return password
 
