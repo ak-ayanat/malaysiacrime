@@ -10,16 +10,12 @@
     <script src="{% url main-icons-js %}" type="text/javascript"></script>
     <script type="text/javascript">
         var map = null;
-
         function initialize() {
-            if (GBrowserIsCompatible()) {
-                point = new GLatLng({{ crime.lat }}, {{ crime.lng}});
-                map = new GMap2(document.getElementById("map_show"));
-                map.setCenter(point, {{ crime.zoom }});
-                map.setUIToDefault();
-                map.disableScrollWheelZoom();
-                map.addOverlay(new GMarker(point, {{ crime.icon }}))
-            }
+            map = CrimeMaps.create('map_show',
+                CrimeMaps.number('{{ crime.lat|escapejs }}', 3),
+                CrimeMaps.number('{{ crime.lng|escapejs }}', 102.2),
+                CrimeMaps.number('{{ crime.zoom|escapejs }}', 9));
+            L.marker(map.getCenter(), {icon: crimeIcon('{{ crime.icon|escapejs }}')}).addTo(map);
         }
     </script>
 {% endblock %}
