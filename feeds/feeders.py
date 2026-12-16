@@ -2,6 +2,7 @@ from django.contrib.comments.models import Comment
 from django.contrib.gis.feeds import Feed
 
 from crime.models import Crime
+from functools import reduce
 
 
 class LatestEntries(Feed):

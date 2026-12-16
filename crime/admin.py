@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from models import Crime
+from .models import Crime
 
 
 class CrimeAdmin(admin.ModelAdmin):
