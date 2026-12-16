@@ -73,7 +73,10 @@ class CreateTestCase(TestCase):
         self.assertEqual(crime.zoom, inputs['zoom'])
         self.assertEqual(crime.details, inputs['details'])
         self.assertEqual(crime.author, inputs['author'])
-        self.assertEqual(crime.password, inputs['password'])
+        # passwords are stored hashed (security fix, PR #5)
+        self.assertNotEqual(crime.password, inputs['password'])
+        self.assertTrue(crime.check_password(inputs['password']))
+        self.assertFalse(crime.check_password('wrong'))
         self.assertFalse(crime.is_removed)
 
     def test_post_create_then_show(self):

@@ -73,7 +73,7 @@ class UpdateTestCase(TestCase):
         self.assertAlmostEqual(crime.lat, inputs['lat'])
         self.assertAlmostEqual(crime.lng, inputs['lng'])
         self.assertEqual(crime.zoom, inputs['zoom'])
-        self.assertEqual(crime.password, "123456")
+        self.assertTrue(crime.check_password("123456"))
         self.assertEqual(Crime.objects.count(), 1)
 
     def test_post_update_moves_slug(self):

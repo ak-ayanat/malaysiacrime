@@ -62,3 +62,23 @@ class CrimeModelTestCase(TestCase):
     def test_headline_is_unique(self):
         make_crime()
         self.assertRaises(IntegrityError, make_crime, slug="x")
+
+    def test_password_is_hashed_on_save(self):
+        crime = make_crime(password="secret")
+        self.assertNotEqual(crime.password, "secret")
+        self.assertTrue(crime.check_password("secret"))
+        self.assertFalse(crime.check_password("other"))
+
+    def test_password_not_rehashed_on_resave(self):
+        crime = make_crime(password="secret")
+        hashed = crime.password
+        crime.save()
+        self.assertEqual(Crime.objects.get(pk=crime.pk).password, hashed)
+
+    def test_legacy_plaintext_password_still_checks(self):
+        """
+        Rows saved before hashing (e.g. old fixtures loaded raw) still verify.
+        """
+        crime = make_crime()
+        Crime.objects.filter(pk=crime.pk).update(password="plain")
+        self.assertTrue(Crime.objects.get(pk=crime.pk).check_password("plain"))
