@@ -1,0 +1,43 @@
+services:
+  web:
+    build: .
+    init: true
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/src/malaysiacrime
+    environment:
+      GOOGLE_MAPS_API_KEY: ${GOOGLE_MAPS_API_KEY:-}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  setup:
+    build: .
+    volumes:
+      - .:/src/malaysiacrime
+    command:
+      - bash
+      - -ec
+      - |
+        if [ ! -f settings.py ]; then
+          echo "Creating settings.py for local development"
+          cat > settings.py <<'EOF'
+        from settings_default import *
+
+        DEBUG = True
+        TEMPLATE_DEBUG = True
+        SECRET_KEY = 'local-development-only'
+
+        DATABASES = {
+            'default': {
+                'ENGINE': 'django.db.backends.sqlite3',
+                'NAME': os.path.join(PROJECT_DIR, 'dev.db'),
+            }
+        }
+
+        MEDIA_URL = '/static/'
+        EOF
+        fi
+        python manage.py syncdb --noinput
+        python manage.py migrate
