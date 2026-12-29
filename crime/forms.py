@@ -4,6 +4,7 @@ from django.utils.translation import ugettext as _
 from models import Crime
 
 
+# Only named local markers are accepted, never user-provided image URLs.
 ICONS = ('G_DEFAULT_ICON', 'REMPIT_ICON', 'GUN_ICON', 'SKULL_ICON', 'PARANG_ICON', 'RAPE_ICON')
 
 class CrimeCreateForm(forms.ModelForm):

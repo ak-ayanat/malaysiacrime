@@ -68,9 +68,11 @@ class ShowTestCase(TestCase):
         self.assertContains(response, '<p>Stealing of power by force.</p>')
         self.assertContains(response, '<a href="/crime/update/1/">Update this Crime Report</a>')
         # map script
-        self.assertContains(response, 'new GLatLng(3.1, 101.1)')
-        self.assertContains(response, 'map.setCenter(point, 13)')
-        self.assertContains(response, 'new GMarker(point, G_DEFAULT_ICON)')
+        self.assertContains(response, "CrimeMaps.create('map_show',")
+        self.assertContains(response, "CrimeMaps.number('3.1', 3)")
+        self.assertContains(response, "CrimeMaps.number('101.1', 102.2)")
+        self.assertContains(response, "CrimeMaps.number('13', 9)")
+        self.assertContains(response, "crimeIcon('G_DEFAULT_ICON')")
 
     def test_show_title_markdown_safe_mode(self):
         """

@@ -190,7 +190,10 @@ class MonitonTestCase(TestCase):
         self.assertTemplateUsed(response, 'monitor/information.html')
         self.assertEqual(response.context['moniton'], Moniton.objects.get(pk=1))
         self.assertContains(response, 'kegan@example.com')
-        self.assertContains(response, 'new GLatLng(0.0, 0.0), 9')
+        self.assertContains(response, "CrimeMaps.create('map_create',")
+        self.assertContains(response, "CrimeMaps.number('0.0', 3)")
+        self.assertContains(response, "CrimeMaps.number('0.0', 102.2)")
+        self.assertContains(response, "CrimeMaps.number('9', 9)")
 
     def test_get_information_uuid_unknown(self):
         response = self.client.get('/monitor/info/%s/' % ('0' * 32))
