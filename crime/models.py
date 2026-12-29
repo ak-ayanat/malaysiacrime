@@ -62,7 +62,7 @@ class Crime(models.Model):
             self.set_password(self.password)
         super(Crime, self).save(*args, **kwargs)
 
-    def __unicode__(self):
+    def __str__(self):
         return self.headline
 
     @models.permalink

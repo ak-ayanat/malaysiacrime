@@ -7,6 +7,7 @@ from django.shortcuts import render_to_response
 from django.template import RequestContext
 
 from crime.models import Crime
+from functools import reduce
 
 
 def index(request, template_name='main/index.html'):

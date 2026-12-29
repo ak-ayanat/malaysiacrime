@@ -9,8 +9,8 @@ from django.shortcuts import get_object_or_404, render_to_response, redirect
 from django.template import Context, RequestContext, Template
 from django.template.loader import get_template
 
-from models import Moniton
-from forms import SubscribeForm
+from .models import Moniton
+from .forms import SubscribeForm
 
 
 def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscribe.html'):
@@ -30,7 +30,7 @@ def subscribe(request, form_class=SubscribeForm, template_name='monitor/subscrib
                     'Malaysia Crime Monitor subscription',
                     get_template('monitor/subscribe_email.txt').render(Context({'uuid': moniton.uuid})),
                     'noreply@malaysiacrime.com', [moniton.email])
-            except smtplib.SMTPException, e:
+            except smtplib.SMTPException as e:
                 pass # Email sending is unreliable service anyway. So don't bother handling it.
 
             return redirect('monitor-subscribe-done')

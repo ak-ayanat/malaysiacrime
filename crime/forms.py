@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import ugettext as _
 
-from models import Crime
+from .models import Crime
 
 
 # Only named local markers are accepted, never user-provided image URLs.

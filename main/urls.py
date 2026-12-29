@@ -4,7 +4,7 @@ from django.contrib.sitemaps.views import sitemap
 from django.views.generic.simple import direct_to_template
 
 from crime.models import Crime
-from views import *
+from .views import *
 
 
 crime_infodict = {'queryset': Crime.objects.filter(is_removed=False), 'date_field': 'updated_at'}

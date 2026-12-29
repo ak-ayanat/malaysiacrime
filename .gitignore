@@ -4,3 +4,7 @@ __data/
 dev.db
 fabfile.py
 settings.py
+
+settings.py
+*.db
+venv3/

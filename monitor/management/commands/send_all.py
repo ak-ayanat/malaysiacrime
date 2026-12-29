@@ -30,5 +30,5 @@ class Command(BaseCommand):
                     send_mail('[Malaysia Crime] Notification of Crimes',
                         get_template('monitor/notification_email.txt').render(Context({'uuid': m.uuid, 'crimes': crimes})),
                         'noreply@malaysiacrime.com', [m.email])
-                except smtplib.SMTPException, e:
+                except smtplib.SMTPException as e:
                     logging.error(e)

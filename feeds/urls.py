@@ -1,6 +1,6 @@
 from django.conf.urls.defaults import *
 
-from feeders import *
+from .feeders import *
 
 
 feeds = {
